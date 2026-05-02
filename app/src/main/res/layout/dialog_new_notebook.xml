@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@color/dialog_background">
+
+        <!-- Dialog başlığı -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Yeni Defter Oluştur"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Defter adı etiketi -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Defter Adı"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Defter adı yazma kutusu -->
+        <EditText
+            android:id="@+id/etNotebookName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Örn: Matematik"
+            android:background="@color/input_background"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:paddingStart="12dp"
+            android:layout_marginBottom="16dp"
+            android:inputType="textCapWords" />
+
+        <!-- Kağıt boyutu etiketi -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kağıt Boyutu"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- A4/A3/A5 seçim listesi -->
+        <Spinner
+            android:id="@+id/spinnerPaperSize"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
+            android:background="@color/input_background"/>
+
+        <!-- Sayfa yönü etiketi -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sayfa Yönü"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Dikey / Yatay seçimi -->
+        <RadioGroup
+            android:id="@+id/rgOrientation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/rbPortrait"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dikey"
+                android:textColor="@color/text_primary"
+                android:checked="true"
+                android:layout_marginEnd="16dp"/>
+
+            <RadioButton
+                android:id="@+id/rbLandscape"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Yatay"
+                android:textColor="@color/text_primary"/>
+        </RadioGroup>
+
+        <!-- Kağıt deseni etiketi -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kağıt Deseni"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Düz/Çizgili/Kareli seçim listesi -->
+        <Spinner
+            android:id="@+id/spinnerPaperStyle"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
+            android:background="@color/input_background"/>
+
+        <!-- Kağıt rengi etiketi -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kağıt Rengi"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Beyaz / Sarı / Siyah kağıt rengi seçimi -->
+        <RadioGroup
+            android:id="@+id/paperColorRadioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/rbWhite"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⬜ Beyaz"
+                android:textColor="@color/text_primary"
+                android:checked="true"
+                android:layout_marginEnd="16dp"/>
+
+            <RadioButton
+                android:id="@+id/rbYellow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🟨 Sarı"
+                android:textColor="@color/text_primary"
+                android:layout_marginEnd="16dp"/>
+
+            <RadioButton
+                android:id="@+id/rbBlack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⬛ Siyah"
+                android:textColor="@color/text_primary"/>
+        </RadioGroup>
+
+        <!-- İptal ve Oluştur butonları — Sağa hizalı -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <!-- İptal butonu — Dialogu kapatır, hiçbir şey yapmaz -->
+            <Button
+                android:id="@+id/btnCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="İptal"
+                style="?android:attr/borderlessButtonStyle"
+                android:textColor="@color/text_secondary"/>
+
+            <!-- Oluştur butonu — Defteri kaydeder ve çizim ekranına geçer -->
+            <Button
+                android:id="@+id/btnCreate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Oluştur"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/blue_dark"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

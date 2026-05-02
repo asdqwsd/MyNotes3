@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Uygulama genelinde kullanılan sabit renkler -->
+    <color name="blue_primary">#2196F3</color>
+    <color name="blue_dark">#007AFF</color>
+    <color name="red_delete">#F44336</color>
+
+    <!-- Açık mod (gündüz) renkleri -->
+    <color name="app_background">#F0F2F5</color>
+    <color name="surface_background">#FFFFFF</color>
+    <color name="text_primary">#333333</color>
+    <color name="text_secondary">#666666</color>
+    <color name="divider_color">#D3D3D3</color>
+    <color name="top_bar_background">#FFFFFF</color>
+    <color name="dialog_background">#FFFFFF</color>
+    <color name="input_background">#F5F5F5</color>
+    <color name="bottom_menu_background">#FFFFFF</color>
+    <color name="top_menu_background">#99FFFFFF</color>
+</resources>

@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_background">
+
+    <!-- Üst menü çubuğu — Geri, Geri Al, Kaydet gibi butonlar buradadır -->
+    <LinearLayout
+        android:id="@+id/topMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="5dp"
+        android:background="@color/top_menu_background"
+        android:gravity="center_vertical"
+        android:elevation="4dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_margin="16dp">
+
+            <!-- Kaydedilen sesi oynat butonu — Kayıt yoksa gizlidir -->
+            <ImageButton
+                android:id="@+id/btnPlayAudio"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:src="@android:drawable/ic_media_play"
+                android:background="@android:color/transparent"
+                android:visibility="gone"
+                android:contentDescription="Kaydı Dinle" />
+
+            <!-- Ses kayıt butonu — Mikrofon simgesi -->
+            <ImageButton
+                android:id="@+id/btnRecordAudio"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@android:drawable/ic_btn_speak_now"
+                android:background="@android:color/transparent"
+                android:contentDescription="Ses Kaydet" />
+        </LinearLayout>
+
+        <!-- Ana ekrana dön butonu -->
+        <ImageButton
+            android:id="@+id/btnBackToHome"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="24dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back_home"
+            app:tint="@color/text_primary" />
+
+        <!-- Geri Al butonu -->
+        <ImageButton
+            android:id="@+id/btnUndo"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/text_primary" />
+
+        <!-- İleri Al butonu — Geri Al'ın aynası, bu yüzden scaleX="-1" ile ters çevrilmiş -->
+        <ImageButton
+            android:id="@+id/btnRedo"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="16dp"
+            android:scaleX="-1"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/text_primary" />
+
+        <!-- Boşluk doldurucu — Sağ taraftaki butonları sağa iter -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"/>
+
+        <!-- Kement (seçim) modu butonu -->
+        <ImageButton
+            android:id="@+id/btnLasso"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_crop"
+            app:tint="@color/text_primary" />
+
+        <!-- Arka plan değiştirme butonu -->
+        <ImageButton
+            android:id="@+id/btnBackground"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_gallery"
+            app:tint="@color/text_primary" />
+
+        <!-- Fotoğraf ekle butonu -->
+        <ImageButton
+            android:id="@+id/btnAddImage"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_camera"
+            app:tint="@color/text_primary" />
+
+        <!-- PDF ekle butonu -->
+        <ImageButton
+            android:id="@+id/btnAddPdf"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_agenda"
+            app:tint="@color/text_primary" />
+
+        <!-- Sticky Note ekle butonu -->
+        <ImageButton
+            android:id="@+id/btnStickyNote"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_edit"
+            app:tint="@color/text_primary" />
+
+        <!-- Galeriye kaydet butonu -->
+        <ImageButton
+            android:id="@+id/btnSave"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_save"
+            app:tint="@color/text_primary" />
+
+        <!-- Sayfayı temizle butonu — Kırmızı renk, tehlikeli işlem olduğu için -->
+        <ImageButton
+            android:id="@+id/btnClear"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_delete"
+            app:tint="@color/red_delete" />
+    </LinearLayout>
+
+    <!-- Sayfa numarası menüsü — Önceki/Sonraki sayfa butonları ve "Sayfa 1/1" yazısı -->
+    <LinearLayout
+        android:id="@+id/pagingMenu"
+        android:visibility="invisible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/top_menu_background"
+        android:padding="5dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomMenu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="16dp"
+        android:gravity="center_vertical"
+        android:elevation="6dp">
+
+        <ImageButton
+            android:id="@+id/btnPrevPage"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_media_previous"
+            android:background="?selectableItemBackgroundBorderless"
+            app:tint="@color/text_primary"/>
+
+        <!-- Sayfa numarası yazısı — "Sayfa 1 / 3" gibi görünür -->
+        <TextView
+            android:id="@+id/tvPageNumber"
+            android:layout_width="68dp"
+            android:layout_height="wrap_content"
+            android:text="Sayfa 1 / 1"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:gravity="center"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"/>
+
+        <ImageButton
+            android:id="@+id/btnNextPage"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_media_next"
+            android:background="?selectableItemBackgroundBorderless"
+            app:tint="@color/text_primary"/>
+    </LinearLayout>
+
+    <!-- Zoom göstergesi — Sağ üstte yüzde olarak zoom seviyesini gösterir -->
+    <LinearLayout
+        android:id="@+id/zoomIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        android:orientation="horizontal"
+        android:background="@color/top_menu_background"
+        android:padding="5dp"
+        app:layout_constraintTop_toBottomOf="@id/topMenu"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp"
+        android:gravity="center_vertical"
+        android:elevation="4dp">
+
+        <!-- Zoom kilidi butonu — Kilitlenince yanlışlıkla zoom yapılmaz -->
+        <ImageButton
+            android:id="@+id/btnZoomLock"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_lock_idle_lock"
+            android:background="?selectableItemBackgroundBorderless"
+            app:tint="@color/text_primary"/>
+
+        <!-- Zoom yüzdesi yazısı — "%100" gibi görünür -->
+        <TextView
+            android:id="@+id/tvZoomPercent"
+            android:layout_width="55dp"
+            android:layout_height="wrap_content"
+            android:text="%100"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:gravity="center"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- Favori zoom butonu — Uzun basınca şu anki zoom kaydedilir, kısa basınca o zooma gidilir -->
+        <ImageButton
+            android:id="@+id/btnFavoriteZoom"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/btn_star_big_off"
+            android:background="?selectableItemBackgroundBorderless"/>
+    </LinearLayout>
+
+    <!-- Çizim alanı — Kağıt ve DrawView burada yan yana oturur -->
+    <FrameLayout
+        android:id="@+id/pageContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/surface_background"
+        app:layout_constraintTop_toBottomOf="@id/topMenu"
+        app:layout_constraintBottom_toTopOf="@id/bottomMenu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- PDF arka plan gösterici — PDF yüklenince burada görünür -->
+        <ImageView
+            android:id="@+id/pdfBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter" />
+
+        <!-- Asıl çizim alanı — Parmakla veya kalemle buraya çizilir -->
+        <com.example.mynotes.DrawView
+            android:id="@+id/drawView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!-- Alt menü — Kalem, silgi, renk paleti buradadır -->
+    <LinearLayout
+        android:id="@+id/bottomMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/bottom_menu_background"
+        android:elevation="16dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- İnce ayraç çizgisi — Alt menüyü çizim alanından ayırır -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_color" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="5dp">
+
+            <!-- Kalem butonu -->
+            <ImageButton
+                android:id="@+id/btnPen"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:src="@drawable/ic_pen"
+                android:background="?selectableItemBackgroundBorderless"/>
+
+            <!-- Vurgulayıcı butonu -->
+            <ImageButton
+                android:id="@+id/btnHighlighter"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:src="@drawable/ic_highlighter"
+                android:background="?selectableItemBackgroundBorderless"/>
+
+            <!-- Silgi butonu -->
+            <ImageButton
+                android:id="@+id/btnEraser"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:src="@drawable/ic_eraser"
+                android:background="?selectableItemBackgroundBorderless"/>
+
+            <!-- Fırça boyutu kaydırıcısı — Sola küçük, sağa büyük -->
+            <SeekBar
+                android:id="@+id/seekBarSize"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="16dp"
+                android:max="100"
+                android:progress="5" />
+
+            <!-- Fırça boyutu sayısı — SeekBar'ın yanında rakam olarak gösterir -->
+            <TextView
+                android:id="@+id/tvSizeValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"/>
+        </LinearLayout>
+
+        <!-- Renk paleti — Yatay kaydırılabilir renk topları buradadır -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- Yeni renk ekle butonu — + işareti ile renk karıştırıcı açılır -->
+                <ImageButton
+                    android:id="@+id/btnAddColor"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_margin="4dp"
+                    android:src="@android:drawable/ic_input_add"
+                    android:background="?selectableItemBackgroundBorderless"
+                    app:tint="@color/text_primary"/>
+
+                <!-- Renk toplarının dinamik olarak eklendiği alan — Kod tarafından doldurulur -->
+                <LinearLayout
+                    android:id="@+id/colorPaletteContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="4dp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
